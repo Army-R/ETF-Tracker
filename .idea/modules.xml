@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/etf_tracker.iml" filepath="$PROJECT_DIR$/.idea/etf_tracker.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/Trade.iml" filepath="$PROJECT_DIR$/.idea/Trade.iml" />
     </modules>
   </component>
 </project>
