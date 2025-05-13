@@ -5,9 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="535bd156-547d-42be-ab58-6aa16583b746" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/etf_data.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/etf_list.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/prices.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/etf_utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/etf_utils.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

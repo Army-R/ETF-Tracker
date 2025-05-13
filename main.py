@@ -1,44 +1,39 @@
 # main.py
 
-from config import ETF_LIST, BUY_ZONES
-from etf_utils import get_latest_price, get_history
-from indicators import compute_rsi
+from etf_list import ETF_LIST
 from news import get_energy_news
+from etf_data import analyze_etf
 
-def analyze_etf(etf_symbol):
-    print(f"\n=== {etf_symbol} ===")
-    hist = get_history(etf_symbol)
-    rsi = compute_rsi(hist)
-    latest_price = hist["Close"].iloc[-1]
-    latest_rsi = rsi.iloc[-1]
+def menu():
+    etf_options = {
+        "1": "XLE",
+        "2": "IHE",
+        "3": "IHAK"
+    }
 
-    # Default thresholds
-    thresholds = BUY_ZONES.get(etf_symbol)
+    while True:
+        print("\n📊 === ETF Tracker Menu ===")
+        for key, etf in etf_options.items():
+            print(f"{key}. {etf}")
+        print("4. Exit")
 
-    print(f"Latest Price: ${latest_price:.2f}")
-    print(f"Relative Strength Index (14): {latest_rsi:.2f}")
+        choice = input("Select an ETF to analyze (1-4): ").strip()
 
-    # Buy zone analysis
-    if latest_price <= thresholds["strong_buy"]:
-        print(">>> 🟢🟢 Strong Buy Zone! Price deeply discounted.")
-    elif latest_price <= thresholds["attractive"]:
-        print(">>> 🟢 Attractive Buy Zone – potential opportunity.")
-    elif latest_price <= thresholds["neutral"]:
-        print(">>> ⚪ Neutral Zone – consider holding or small buys.")
-    else:
-        print(">>> 🔴 Price is high – consider waiting.")
-
-    if latest_rsi < 30:
-        print("🟢 Potential Buy Signal (RSI < 30)")
-    elif latest_rsi > 70:
-        print("🔴 Potential Sell Signal (RSI > 70)")
+        if choice in etf_options:
+            selected_etf = etf_options[choice]
+            print(f"\n📈 Analyzing {selected_etf}...\n")
+            analyze_etf(selected_etf)
+        elif choice == "4":
+            print("\n👋 Exiting ETF Tracker. Goodbye!")
+            break
+        else:
+            print("\n⚠️ Invalid choice. Please select a number between 1 and 4.")
 
 def main():
-    print("📈 ETF Tracker\n")
     for symbol in ETF_LIST:
         analyze_etf(symbol)
 
     get_energy_news()
 
 if __name__ == "__main__":
-    main()
+    menu()
