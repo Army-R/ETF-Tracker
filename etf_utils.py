@@ -1,7 +1,6 @@
 # etf_utils.py
 
 import yfinance as yf
-import pandas as pd
 
 def get_latest_price(etf_symbol):
     etf = yf.Ticker(etf_symbol)
