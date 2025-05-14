@@ -11,12 +11,21 @@ def analyze_etf(etf_symbol):
         return
 
     print(f"\n=== {etf_symbol} Analysis ===")
+
     hist = get_history(etf_symbol)
+    if hist.empty:
+        print("⚠️ No historical data available for this ETF.")
+        return
+
     rsi = compute_rsi(hist)
+    if rsi.empty:
+        print("⚠️ Unable to compute RSI – not enough data.")
+        return
+
     latest_price = hist["Close"].iloc[-1]
     latest_rsi = rsi.iloc[-1]
 
-    print(f"Latest Price: ${latest_price:.2f}")
+    print(f"💲 Latest Price: ${latest_price:.2f}")
     print(f"Relative Strength Index (14): {latest_rsi:.2f}")
 
     # Buy zone analysis

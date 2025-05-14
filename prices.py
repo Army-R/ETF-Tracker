@@ -1,3 +1,5 @@
+# prices.py
+
 # --- Define Prices ---
 def get_price_thresholds():
     return {

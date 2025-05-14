@@ -1,4 +1,4 @@
-# news.py
+# energy_news.py
 
 import requests
 from bs4 import BeautifulSoup
@@ -10,7 +10,7 @@ def get_energy_news():
         soup = BeautifulSoup(response.content, "html.parser")
         articles = soup.find_all("li", class_="js-stream-content")
 
-        print("\nRecent Energy News Headlines:")
+        print("Recent Energy News Headlines:")
         count = 0
         for article in articles:
             link = article.find("a")
