@@ -10,3 +10,12 @@ def get_latest_price(etf_symbol):
 def get_history(etf_symbol, period="3mo"):
     etf = yf.Ticker(etf_symbol)
     return etf.history(period=period)
+
+def get_pe_ratio(etf_symbol):
+    try:
+        etf = yf.Ticker(etf_symbol)
+        info = etf.info
+        return info.get("trailingPE", "N/A")
+    except Exception as e:
+        print(f"⚠️ Failed to fetch P/E ratio for {etf_symbol}: {e}")
+        return "N/A"

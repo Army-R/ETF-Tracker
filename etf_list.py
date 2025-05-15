@@ -13,5 +13,11 @@ ETF_RELATED = {
     "DX=F":"US Dollar",
     "XOM":"Exxon Mobil Corporation",
     "CVX":"Chevron Corporation",
-    "COP":"Conoco Phillips"
+    "COP":"Conoco Phillips",
+    "^IXV":"Healthcare Select Sector Index",
+    "XLV":"The Health Care Select Sector SPDR Fund",
+    "LLY":"Eli Lilly and Company",
+    "JNJ":"Johnson & Johnson",
+    "OKTA":"Okta Inc",
+    "4704":"Trend Micro Inc",
 }

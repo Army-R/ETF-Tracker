@@ -23,7 +23,7 @@ def menu():
             selected_etf = etf_options[choice]
             print(f"\n📈 Analyzing {selected_etf}...\n")
             analyze_etf(selected_etf)
-            print("\n🔔 Related information\n")
+            print("\n🔔 Related Data\n")
             get_related_info(selected_etf)
             get_related_news(selected_etf)
         elif choice == "4":

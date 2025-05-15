@@ -15,10 +15,14 @@ def get_related_info(etf_symbol):
             "COP"
         ],
         "IHE":[
-
+            "^IXV",
+            "XLV",
+            "LLY",
+            "JNJ"
         ],
         "IHAK":[
-
+            "OKTA",
+            "4704",
         ]
     }
 
