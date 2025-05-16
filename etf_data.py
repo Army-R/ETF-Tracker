@@ -1,8 +1,9 @@
 # etf_data.py
 
-from etf_utils import get_history, get_pe_ratio
+from etf_utils import get_history, get_pe_ratio, get_beta
 from indicators import compute_rsi
 from prices import get_price_thresholds
+from beta import interpret_beta
 
 def analyze_etf(etf_symbol):
     thresholds = get_price_thresholds().get(etf_symbol)
@@ -22,11 +23,9 @@ def analyze_etf(etf_symbol):
         print("⚠️ Unable to compute RSI – not enough data.")
         return
 
+    # Print latest price
     latest_price = hist["Close"].iloc[-1]
-    latest_rsi = rsi.iloc[-1]
-
     print(f"💲 Latest Price: ${latest_price:.2f}")
-
     # Buy zone analysis
     if latest_price <= thresholds["strong_buy"]:
         print(">>> ⬅️⬅️  Strong Buy Zone! Price deeply discounted.")
@@ -37,11 +36,21 @@ def analyze_etf(etf_symbol):
     else:
         print(">>> ➡️  Attractive Sell Zone  – Price is high.")
 
-    print(f"Relative Strength Index (14): {latest_rsi:.2f}")
+    # Print Beta
+    beta_value, beta_range = get_beta(etf_symbol)
+    if beta_value != "N/A":
+        label = f" ({beta_range})" if beta_range else ""
+        print(f"Beta{label}: {beta_value:.2f}")
+    interpret_beta(beta_value)
 
+    # Print RSI Index
+    latest_rsi = rsi.iloc[-1]
+    print(f"Relative Strength Index (14 days): {latest_rsi:.2f}")
     if latest_rsi < 30:
         print("🟢 Potential Buy Signal (RSI < 30)")
     elif latest_rsi > 70:
         print("🔴 Potential Sell Signal (RSI > 70)")
 
-    print(get_pe_ratio(etf_symbol))
+    # Print PE Ratio
+    latest_pe = get_pe_ratio(etf_symbol)
+    print(f"PE Ratio (TTM): {latest_pe:.2f}")

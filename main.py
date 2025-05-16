@@ -3,6 +3,7 @@
 from etf_data import analyze_etf
 from news_router import get_related_news
 from related_data import get_related_info
+from prices_dynamic import get_technical_indicators
 
 def menu():
     etf_options = {
@@ -23,6 +24,7 @@ def menu():
             selected_etf = etf_options[choice]
             print(f"\n📈 Analyzing {selected_etf}...\n")
             analyze_etf(selected_etf)
+            get_technical_indicators(selected_etf)
             print("\n🔔 Related Data\n")
             get_related_info(selected_etf)
             get_related_news(selected_etf)

@@ -19,5 +19,5 @@ ETF_RELATED = {
     "LLY":"Eli Lilly and Company",
     "JNJ":"Johnson & Johnson",
     "OKTA":"Okta Inc",
-    "4704":"Trend Micro Inc",
+    "4704.T":"Trend Micro Inc",
 }

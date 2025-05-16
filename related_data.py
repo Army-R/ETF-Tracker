@@ -22,7 +22,7 @@ def get_related_info(etf_symbol):
         ],
         "IHAK":[
             "OKTA",
-            "4704",
+            "4704.T",
         ]
     }
 
